@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 residue_graph.py -- Construct the nondeterministic residue graph G_{K,M}
 of "Spike Structures and 2-adic Transition Laws in the Accelerated Collatz
@@ -9,10 +8,22 @@ Usage:
     python3 residue_graph.py [K M]              single graph (default K=7, M=13)
     python3 residue_graph.py --sweep K M1 M2    table for M = M1..M2 at fixed K
 
-For K=7 (max_a=10), M=13: 4096 odd residues mod 2^13; the paper reports a
-single nontrivial SCC of size 4088. The sweep reported in the paper is
+For K=7 (max_a=10), M=13, the graph has 4096 vertices and a single
+nontrivial SCC of size 4088. The command
+
     python3 residue_graph.py --sweep 7 11 20
-whose "outside" column follows (M-9)*2^(M-12) for M >= 13.
+
+reproduces the component counts over this range.
+
+In general, writing A=K+3, the recurrent component has exactly
+f_A(M-1) vertices, where f_A(n) counts binary strings of length n
+containing no run of A consecutive zeros (Theorem 1 of the paper).
+
+For A=10, the outside count (M-9)*2^(M-12) is exact for 11 <= M <= 21.
+The first discrepancy occurs at M=22, with 13,311 outside vertices
+instead of 13,312. For every fixed exponent cap, the proportion of
+vertices on closed walks tends to zero as M increases, although every
+capped exponent word labels a closed walk at every dyadic precision.
 """
 import sys
 sys.setrecursionlimit(10**6)
